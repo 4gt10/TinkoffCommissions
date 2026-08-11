@@ -3,10 +3,12 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 55;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		329D9BD33FE9FD4876DECC6F /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7C8BEB4649120BC4BB67A9A /* LoginView.swift */; };
+		5DDD830C1461F3F251FD6552 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02B7D7F742E1342480F8FEE7 /* KeychainService.swift */; };
 		BE07AE4927C08C5A0040AD6D /* TinkoffInvestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE07AE4827C08C5A0040AD6D /* TinkoffInvestApp.swift */; };
 		BE07AE4B27C08C5A0040AD6D /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE07AE4A27C08C5A0040AD6D /* MainView.swift */; };
 		BE07AE4D27C08C5B0040AD6D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BE07AE4C27C08C5B0040AD6D /* Assets.xcassets */; };
@@ -18,9 +20,27 @@
 		BE07AE6827C0D0F20040AD6D /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE07AE6727C0D0F20040AD6D /* API.swift */; };
 		BE07AE6A27C0D32A0040AD6D /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE07AE6927C0D32A0040AD6D /* Account.swift */; };
 		BE07AE6C27C0DE740040AD6D /* CommissionSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE07AE6B27C0DE740040AD6D /* CommissionSummary.swift */; };
+		BEC9CF66302B455400250A50 /* RussianTrustedSubCA.cer in Resources */ = {isa = PBXBuildFile; fileRef = BEC9CF64302B455400250A50 /* RussianTrustedSubCA.cer */; };
+		BEC9CF67302B455400250A50 /* RussianTrustedRootCA.cer in Resources */ = {isa = PBXBuildFile; fileRef = BEC9CF63302B455400250A50 /* RussianTrustedRootCA.cer */; };
+		BEC9CF68302B455400250A50 /* RussianTrustedSubCA.cer in Resources */ = {isa = PBXBuildFile; fileRef = BEC9CF64302B455400250A50 /* RussianTrustedSubCA.cer */; };
+		BEC9CF69302B455400250A50 /* RussianTrustedRootCA.cer in Resources */ = {isa = PBXBuildFile; fileRef = BEC9CF63302B455400250A50 /* RussianTrustedRootCA.cer */; };
+		D95288816259213BDA08EE33 /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 625F7C8F07E3B8864CFDCC67 /* LoginViewModel.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		BEC9CF48302B2EDE00250A50 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BE07AE3D27C08C5A0040AD6D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BE07AE4427C08C5A0040AD6D;
+			remoteInfo = TinkoffCommissions;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		02B7D7F742E1342480F8FEE7 /* KeychainService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
+		625F7C8F07E3B8864CFDCC67 /* LoginViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
+		BB35286CE4A51DEBE7333C9B /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		BE07AE4527C08C5A0040AD6D /* Комиссии.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Комиссии.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		BE07AE4827C08C5A0040AD6D /* TinkoffInvestApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TinkoffInvestApp.swift; sourceTree = "<group>"; };
 		BE07AE4A27C08C5A0040AD6D /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
@@ -33,7 +53,16 @@
 		BE07AE6727C0D0F20040AD6D /* API.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = API.swift; sourceTree = "<group>"; };
 		BE07AE6927C0D32A0040AD6D /* Account.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Account.swift; sourceTree = "<group>"; };
 		BE07AE6B27C0DE740040AD6D /* CommissionSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommissionSummary.swift; sourceTree = "<group>"; };
+		BEC9CF44302B2EDE00250A50 /* TinkoffInvestTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TinkoffInvestTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BEC9CF63302B455400250A50 /* RussianTrustedRootCA.cer */ = {isa = PBXFileReference; lastKnownFileType = file; path = RussianTrustedRootCA.cer; sourceTree = "<group>"; };
+		BEC9CF64302B455400250A50 /* RussianTrustedSubCA.cer */ = {isa = PBXFileReference; lastKnownFileType = file; path = RussianTrustedSubCA.cer; sourceTree = "<group>"; };
+		BEC9CF6A302B463A00250A50 /* TinkoffCommissions-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "TinkoffCommissions-Info.plist"; sourceTree = "<group>"; };
+		C7C8BEB4649120BC4BB67A9A /* LoginView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		BEC9CF45302B2EDE00250A50 /* TinkoffInvestTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = TinkoffInvestTests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		BE07AE4227C08C5A0040AD6D /* Frameworks */ = {
@@ -43,14 +72,50 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BEC9CF41302B2EDE00250A50 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		12C1B7BC40C66CA32DA4E3C8 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				4950DFBD5AFBF1B5A12A8BE1 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		3B9351C1B2E721A372F13109 /* Login */ = {
+			isa = PBXGroup;
+			children = (
+				625F7C8F07E3B8864CFDCC67 /* LoginViewModel.swift */,
+				C7C8BEB4649120BC4BB67A9A /* LoginView.swift */,
+			);
+			path = Login;
+			sourceTree = "<group>";
+		};
+		4950DFBD5AFBF1B5A12A8BE1 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				BB35286CE4A51DEBE7333C9B /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
 		BE07AE3C27C08C5A0040AD6D = {
 			isa = PBXGroup;
 			children = (
+				BEC9CF6A302B463A00250A50 /* TinkoffCommissions-Info.plist */,
+				BEC9CF65302B455400250A50 /* Certificates */,
 				BE07AE4727C08C5A0040AD6D /* TinkoffInvest */,
+				BEC9CF45302B2EDE00250A50 /* TinkoffInvestTests */,
 				BE07AE4627C08C5A0040AD6D /* Products */,
+				12C1B7BC40C66CA32DA4E3C8 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -58,6 +123,7 @@
 			isa = PBXGroup;
 			children = (
 				BE07AE4527C08C5A0040AD6D /* Комиссии.app */,
+				BEC9CF44302B2EDE00250A50 /* TinkoffInvestTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -71,6 +137,7 @@
 				BE07AE4827C08C5A0040AD6D /* TinkoffInvestApp.swift */,
 				BE07AE4C27C08C5B0040AD6D /* Assets.xcassets */,
 				BE07AE4E27C08C5B0040AD6D /* Preview Content */,
+				3B9351C1B2E721A372F13109 /* Login */,
 			);
 			path = TinkoffInvest;
 			sourceTree = "<group>";
@@ -97,6 +164,7 @@
 			children = (
 				BE07AE6727C0D0F20040AD6D /* API.swift */,
 				BE07AE5B27C08E830040AD6D /* DataProvider.swift */,
+				02B7D7F742E1342480F8FEE7 /* KeychainService.swift */,
 			);
 			path = BusinessLogic;
 			sourceTree = "<group>";
@@ -110,6 +178,15 @@
 				BE07AE6B27C0DE740040AD6D /* CommissionSummary.swift */,
 			);
 			path = Model;
+			sourceTree = "<group>";
+		};
+		BEC9CF65302B455400250A50 /* Certificates */ = {
+			isa = PBXGroup;
+			children = (
+				BEC9CF63302B455400250A50 /* RussianTrustedRootCA.cer */,
+				BEC9CF64302B455400250A50 /* RussianTrustedSubCA.cer */,
+			);
+			path = Certificates;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -132,6 +209,29 @@
 			productReference = BE07AE4527C08C5A0040AD6D /* Комиссии.app */;
 			productType = "com.apple.product-type.application";
 		};
+		BEC9CF43302B2EDE00250A50 /* TinkoffInvestTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BEC9CF4A302B2EDE00250A50 /* Build configuration list for PBXNativeTarget "TinkoffInvestTests" */;
+			buildPhases = (
+				BEC9CF40302B2EDE00250A50 /* Sources */,
+				BEC9CF41302B2EDE00250A50 /* Frameworks */,
+				BEC9CF42302B2EDE00250A50 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BEC9CF49302B2EDE00250A50 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				BEC9CF45302B2EDE00250A50 /* TinkoffInvestTests */,
+			);
+			name = TinkoffInvestTests;
+			packageProductDependencies = (
+			);
+			productName = TinkoffInvestTests;
+			productReference = BEC9CF44302B2EDE00250A50 /* TinkoffInvestTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -139,11 +239,15 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1320;
+				LastSwiftUpdateCheck = 2660;
 				LastUpgradeCheck = 1320;
 				TargetAttributes = {
 					BE07AE4427C08C5A0040AD6D = {
 						CreatedOnToolsVersion = 13.2.1;
+					};
+					BEC9CF43302B2EDE00250A50 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = BE07AE4427C08C5A0040AD6D;
 					};
 				};
 			};
@@ -161,6 +265,7 @@
 			projectRoot = "";
 			targets = (
 				BE07AE4427C08C5A0040AD6D /* TinkoffCommissions */,
+				BEC9CF43302B2EDE00250A50 /* TinkoffInvestTests */,
 			);
 		};
 /* End PBXProject section */
@@ -171,7 +276,18 @@
 			buildActionMask = 2147483647;
 			files = (
 				BE07AE5027C08C5B0040AD6D /* Preview Assets.xcassets in Resources */,
+				BEC9CF68302B455400250A50 /* RussianTrustedSubCA.cer in Resources */,
+				BEC9CF69302B455400250A50 /* RussianTrustedRootCA.cer in Resources */,
 				BE07AE4D27C08C5B0040AD6D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BEC9CF42302B2EDE00250A50 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BEC9CF66302B455400250A50 /* RussianTrustedSubCA.cer in Resources */,
+				BEC9CF67302B455400250A50 /* RussianTrustedRootCA.cer in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -191,10 +307,28 @@
 				BE07AE6C27C0DE740040AD6D /* CommissionSummary.swift in Sources */,
 				BE07AE6827C0D0F20040AD6D /* API.swift in Sources */,
 				BE07AE6627C094000040AD6D /* Response.swift in Sources */,
+				5DDD830C1461F3F251FD6552 /* KeychainService.swift in Sources */,
+				D95288816259213BDA08EE33 /* LoginViewModel.swift in Sources */,
+				329D9BD33FE9FD4876DECC6F /* LoginView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BEC9CF40302B2EDE00250A50 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BEC9CF49302B2EDE00250A50 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BE07AE4427C08C5A0040AD6D /* TinkoffCommissions */;
+			targetProxy = BEC9CF48302B2EDE00250A50 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		BE07AE5127C08C5B0040AD6D /* Debug */ = {
@@ -324,19 +458,22 @@
 				DEVELOPMENT_ASSET_PATHS = "\"TinkoffInvest/Preview Content\"";
 				DEVELOPMENT_TEAM = 22N5P5MGMJ;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "TinkoffCommissions-Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gmail.forgot10soul.TinkoffCommissions;
+				PRODUCT_MODULE_NAME = TinkoffCommissions;
 				PRODUCT_NAME = "Комиссии";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -357,23 +494,80 @@
 				DEVELOPMENT_TEAM = 22N5P5MGMJ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "TinkoffCommissions-Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gmail.forgot10soul.TinkoffCommissions;
+				PRODUCT_MODULE_NAME = TinkoffCommissions;
 				PRODUCT_NAME = "Комиссии";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		BEC9CF4B302B2EDE00250A50 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 22N5P5MGMJ;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gmail.forgot10soul.TinkoffInvestTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Комиссии.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Комиссии";
+			};
+			name = Debug;
+		};
+		BEC9CF4C302B2EDE00250A50 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 22N5P5MGMJ;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gmail.forgot10soul.TinkoffInvestTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Комиссии.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Комиссии";
 			};
 			name = Release;
 		};
@@ -394,6 +588,15 @@
 			buildConfigurations = (
 				BE07AE5427C08C5B0040AD6D /* Debug */,
 				BE07AE5527C08C5B0040AD6D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BEC9CF4A302B2EDE00250A50 /* Build configuration list for PBXNativeTarget "TinkoffInvestTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BEC9CF4B302B2EDE00250A50 /* Debug */,
+				BEC9CF4C302B2EDE00250A50 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

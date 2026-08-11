@@ -12,87 +12,60 @@ enum API {
         case get = "GET"
         case post = "POST"
     }
-    
+
     case accounts
-    case operations(accountId: String)
-    
+    case operationsByCursor(accountId: String, cursor: String?)
+
     var baseURL: URL {
         let base = "https://invest-public-api.tinkoff.ru/rest/tinkoff.public.invest.api.contract.v1"
         switch self {
         case .accounts:
             return URL(string: "\(base).UsersService/")!
-        case .operations:
+        case .operationsByCursor:
             return URL(string: "\(base).OperationsService/")!
         }
-        
     }
-    
+
     var path: String {
         switch self {
-        case .accounts: return "GetAccounts"
-        case .operations: return "GetOperations"
+        case .accounts:           return "GetAccounts"
+        case .operationsByCursor: return "GetOperationsByCursor"
         }
     }
-    
-    var method: Method {
-        switch self {
-        case .accounts, .operations:
-            return .post
-        }
-    }
-    
-    var headers: [String: String] {
-        var headers: [String: String] = [
-            "Authorization": "Bearer *your Tinkoff Open API token here*"
+
+    var method: Method { .post }
+
+    func headers(token: String) -> [String: String] {
+        [
+            "Authorization": "Bearer \(token)",
+            "Accept": "application/json",
+            "Content-Type": "application/json"
         ]
-        switch self {
-        case .accounts, .operations:
-            headers["Accept"] = "application/json"
-            headers["Content-Type"] = "application/json"
-        }
-        return headers
     }
-    
+
     var parameters: [String: Any] {
         switch self {
         case .accounts:
             return [:]
-        case let .operations(accountId):
-            return [
+        case let .operationsByCursor(accountId, cursor):
+            var params: [String: Any] = [
                 "accountId": accountId,
                 "from": Date(timeIntervalSince1970: 0).ISO8601Format(),
-                "to": Date().ISO8601Format(),
+                "limit": 100,
+                "operationTypes": ["OPERATION_TYPE_BROKER_FEE"],
                 "state": "OPERATION_STATE_EXECUTED"
             ]
+            if let cursor { params["cursor"] = cursor }
+            return params
         }
     }
-    
-    var urlRequest: URLRequest {
-        func getUrl() -> URL {
-            var urlComponents = URLComponents(url: baseURL.appendingPathComponent(path), resolvingAgainstBaseURL: false)!
-            switch method {
-            case .get:
-                urlComponents.queryItems = parameters.map { URLQueryItem(name: $0, value: $1 as? String) }
-            case .post:
-                break
-            }
-            return urlComponents.url!
-        }
-        
-        func getHttpBody() -> Data? {
-            switch method {
-            case .get:
-                return nil
-            case .post:
-                return try? JSONSerialization.data(withJSONObject: parameters)
-            }
-        }
-        
-        var urlRequest = URLRequest(url: getUrl())
-        urlRequest.allHTTPHeaderFields = headers
-        urlRequest.httpMethod = method.rawValue
-        urlRequest.httpBody = getHttpBody()
-        
-        return urlRequest
+
+    func urlRequest(token: String) -> URLRequest {
+        let url = baseURL.appendingPathComponent(path)
+        var request = URLRequest(url: url)
+        request.allHTTPHeaderFields = headers(token: token)
+        request.httpMethod = method.rawValue
+        request.httpBody = try? JSONSerialization.data(withJSONObject: parameters)
+        return request
     }
 }

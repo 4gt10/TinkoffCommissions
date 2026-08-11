@@ -8,62 +8,41 @@
 import Combine
 import Foundation
 
+@MainActor
 final class MainViewModel: ObservableObject {
-    // MARK: - Input
-    let update = PassthroughSubject<Void, Never>()
-    
-    // MARK: - Output
     @Published private(set) var commissionSummary = [CommissionSummary]()
     @Published private(set) var errorMessage: String?
-    
+
     private let dataProvider: DataProvider
-    private lazy var cancellables = Set<AnyCancellable>()
-    
-    // MARK: - Lifecycle
+
     init(dataProvider: DataProvider) {
         self.dataProvider = dataProvider
-        bindInput()
+    }
+
+    func load() {
+        Task {
+            await fetchData()
+        }
     }
 }
 
 private extension MainViewModel {
-    func bindInput() {
-        update
-            .flatMap { [weak self] () ->  AnyPublisher<[Account], Error> in
-                guard let self = self else {
-                    return Just([Account]())
-                        .setFailureType(to: Error.self)
-                        .eraseToAnyPublisher()
+    func fetchData() async {
+        errorMessage = nil
+        do {
+            let accounts = try await dataProvider.fetchAccounts()
+            commissionSummary = try await withThrowingTaskGroup(of: CommissionSummary.self) { group in
+                for account in accounts {
+                    group.addTask {
+                        let operations = try await self.dataProvider.fetchOperations(forAccountWithId: account.id)
+                        return CommissionSummary(accountName: account.name, operations: operations)
+                    }
                 }
-                return self.dataProvider.fetchAccounts()
+                return try await group.reduce(into: []) { $0.append($1) }
+                    .filter { !$0.commissionSummary.isEmpty }
             }
-            .flatMap { [weak self] accounts -> AnyPublisher<[CommissionSummary], Error> in
-                guard let self = self else {
-                    return Just([CommissionSummary]())
-                        .setFailureType(to: Error.self)
-                        .eraseToAnyPublisher()
-                }
-                return Publishers.MergeMany(
-                    accounts
-                        .map { account in
-                            self.dataProvider.fetchOperations(forAccountWithId: account.id)
-                                .map { CommissionSummary(accountName: account.name, operations: $0) }
-                        }
-                )
-                    .collect()
-                    .eraseToAnyPublisher()
-            }
-            .receive(on: RunLoop.main)
-            .sink { [weak self] result in
-                switch result {
-                case .failure(let error):
-                    self?.errorMessage = error.localizedDescription
-                default:
-                    break
-                }
-            } receiveValue: { [weak self] summary in
-                self?.commissionSummary = summary
-            }
-            .store(in: &cancellables)
+        } catch {
+            errorMessage = error.localizedDescription
+        }
     }
 }

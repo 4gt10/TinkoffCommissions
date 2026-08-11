@@ -1,20 +1,14 @@
-//
-//  ContentView.swift
-//  TinkoffInvest
-//
-//  Created by Артур Чернов on 19.02.2022.
-//
-
 import SwiftUI
 
 struct MainView: View {
     @ObservedObject private var viewModel: MainViewModel
-    
-    // MARK: - Lifecycle
-    init(viewModel: MainViewModel) {
+    @ObservedObject private var authViewModel: LoginViewModel
+
+    init(viewModel: MainViewModel, authViewModel: LoginViewModel) {
         self.viewModel = viewModel
+        self.authViewModel = authViewModel
     }
-    
+
     var body: some View {
         VStack(alignment: .leading) {
             Text("Размер коммиссий за операции:")
@@ -36,17 +30,29 @@ struct MainView: View {
                 Text(viewModel.errorMessage ?? "Загрузка...")
                     .padding(.bottom)
             }
-            Button(action: viewModel.update.send) {
+            Button(action: viewModel.load) {
                 Text("Обновить")
                     .fontWeight(.semibold)
             }
         }
-        .onAppear(perform: viewModel.update.send)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Выйти") {
+                    authViewModel.logout()
+                }
+            }
+        }
+        .onAppear(perform: viewModel.load)
     }
 }
 
-struct MainView_Previews: PreviewProvider {
-    static var previews: some View {
-        MainView(viewModel: MainViewModel(dataProvider: DataProviderImpl()))
+#Preview {
+    let keychain = KeychainService(key: "preview_key")
+    keychain.save(token: "preview-token")
+    return NavigationStack {
+        MainView(
+            viewModel: MainViewModel(dataProvider: DataProviderImpl(token: "preview-token")),
+            authViewModel: LoginViewModel(keychain: keychain)
+        )
     }
 }

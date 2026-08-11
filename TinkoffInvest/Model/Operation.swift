@@ -7,21 +7,18 @@
 
 import Foundation
 
-struct Operation: Decodable {
+struct OperationItem: Decodable {
     struct Payment: Decodable {
-        let nano: Int
         let currency: String
         let units: String
+        let nano: Int
     }
-    
-    let operationType: String
+    let type: String
     let payment: Payment
-    
-    var isCommission: Bool {
-        operationType.contains("FEE")
-    }
 }
 
-struct OperationsPayload: Decodable {
-    let operations: [Operation]
+struct OperationsByCursorPayload: Decodable {
+    let hasNext: Bool
+    let nextCursor: String?
+    let items: [OperationItem]
 }
