@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/main/install.sh)",
+      "Bash(bash)",
+      "mcp__plugin_context-mode_context-mode__ctx_doctor",
+      "Bash(ruby:*)",
+      "Bash(ls /Users/4gt10/Developer/TinkoffCommissions/*.xctestplan)",
+      "Bash(find /Users/4gt10/Developer/TinkoffCommissions -name *.xcscheme 2)",
+      "Bash(/dev/null grep:*)",
+      "Bash(for i:*)",
+      "Bash(do)",
+      "Bash(echo \"=== cert$i ===\")",
+      "Bash(openssl x509:*)",
+      "Bash(done)",
+      "Bash(openssl s_client -connect invest-public-api.tinkoff.ru:443 -showcerts)",
+      "Bash(awk 'BEGIN{n=0} /BEGIN CERTIFICATE/{n++} n==2{print} /END CERTIFICATE/ && n==2{n=99}')",
+      "mcp__plugin_context-mode_context-mode__ctx_fetch_and_index",
+      "Bash(curl -s \"https://developer.tbank.ru/invest/api/operations-service-get-operations-by-cursor\")"
+    ]
+  }
+}
